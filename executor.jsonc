@@ -1,0 +1,28 @@
+{
+  "sources": [
+    {
+      "kind": "mcp",
+      "transport": "remote",
+      "name": "mcp-typescript server on vercel",
+      "endpoint": "https://mcp.exa.ai/mcp?tools=web_search_exa,web_search_advanced_exa,crawling_exa,get_code_context_exa",
+      "remoteTransport": "auto",
+      "namespace": "exa",
+    },
+    {
+      "kind": "mcp",
+      "transport": "stdio",
+      "name": "Context7",
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp"],
+      "namespace": "context7",
+    },
+    {
+      "kind": "mcp",
+      "transport": "remote",
+      "name": "StatelessServer",
+      "endpoint": "https://drivemcp.googleapis.com/mcp/v1",
+      "remoteTransport": "auto",
+      "namespace": "gdrive",
+    },
+  ],
+}

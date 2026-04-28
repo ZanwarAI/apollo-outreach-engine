@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: apollo-outreach
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    autoDeploy: true
+    envVars:
+      - key: APOLLO_API_KEY
+        sync: false
+      - key: APP_PASSWORD
+        sync: false
+      - key: SYNC_INTERVAL_MS
+        value: "60000"
+    disk:
+      name: data
+      mountPath: /app/data
+      sizeGB: 1

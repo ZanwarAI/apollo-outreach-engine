@@ -1,0 +1,15 @@
+pre-commit:
+  parallel: true
+  commands:
+    format:
+      glob: "**/*.{ts,tsx,js,json,md,css}"
+      run: bunx oxfmt --write {staged_files}
+      stage_fixed: true
+    lint:
+      glob: "**/*.{ts,tsx}"
+      run: bunx oxlint {staged_files}
+    typecheck:
+      run: bun run type-check
+    zod-validators:
+      glob: "src/server/**/*.ts"
+      run: "! grep -n 'inputValidator((d' {staged_files} && echo 'zod-validators: ok'"
